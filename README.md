@@ -10,7 +10,7 @@ A real-time American Sign Language **fingerspelling** recognizer that runs on a 
 - **Live word spelling:** one word per line, long words wrap every 16 letters, backspace pulls the previous word back for editing
 - **Stable predictions:** a letter is only added when at least 80% of the last 15 frames agree
 - **Custom data collection tool:** hold a letter to record about 10 samples per second, with live per-letter counts
-- **Position- and scale-invariant features**, so signing closer, farther, or off-center doesn't change the result
+- **Position and scale features**, so signing closer, farther, or off-center doesn't change the result
 - **Training pipeline** with data augmentation, a chronological train/test split, and a per-letter evaluation report
  
 ## How it works
