@@ -15,10 +15,15 @@ A real-time American Sign Language **fingerspelling** recognizer that runs on a 
  
 ## How it works
  
-```
-webcam frame -> MediaPipe Hands -> 21 (x, y, z) landmarks -> normalize -> Random Forest -> letter
-                                                                                    |
-                                                    last 15 predictions -> 80% vote -> add letter to word
+```mermaid
+flowchart LR
+    A[Webcam frame] --> B[MediaPipe Hands]
+    B --> C["21 landmarks (x, y, z)"]
+    C --> D[Normalize]
+    D --> E[Random Forest]
+    E --> F[Predicted letter]
+    F --> G["Last 15 predictions"]
+    G -->|"80% agree"| H[Add letter to word]
 ```
  
 1. **Landmarks, not pixels.** MediaPipe extracts 21 hand landmarks. The classifier only sees 63 numbers per frame, so it's fast and mostly unaffected by background and lighting.
