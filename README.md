@@ -47,7 +47,7 @@ flowchart LR
 **Weakest letters:** V (precision 0.74), H (recall 0.85), G (F1 0.91), K (recall 0.91).
  
  
-## What I learned / development notes
+## What I learned 
  
 - **Random splits inflate accuracy.** My first model scored 89% with a random split, but near-identical frames from the same recording burst were in both train and test. Switching to a chronological split gave a more honest number and exposed a real weakness: Q recall dropped to 0.09 because the later Q recordings looked different from the earlier ones. Re-recording Q with more variety fixed it.
 - **Normalization helped before adding any data.** Removing hand position and distance from the features improved letters like A and G on a stricter test.
@@ -135,6 +135,5 @@ Python, OpenCV, MediaPipe, scikit-learn, NumPy, pandas
 - Browser version with MediaPipe JS
  
 ## License
- 
-[Add a license, for example MIT]
+MIT
  
